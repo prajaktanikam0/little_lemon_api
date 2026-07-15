@@ -1,7 +1,15 @@
-﻿from rest_framework import viewsets
+﻿from django.shortcuts import render
+from rest_framework import viewsets
 from rest_framework.permissions import IsAuthenticated
-from .models import Booking
-from .serializers import BookingSerializer
+from .models import Menu, Booking
+from .serializers import MenuSerializer, BookingSerializer
+
+def index(request):
+    return render(request, 'index.html')
+
+class MenuViewSet(viewsets.ModelViewSet):
+    queryset = Menu.objects.all()
+    serializer_class = MenuSerializer
 
 class BookingViewSet(viewsets.ModelViewSet):
     queryset = Booking.objects.all()
